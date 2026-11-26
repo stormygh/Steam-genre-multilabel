@@ -26,7 +26,7 @@ Kaggle: crainbramp/steam-dataset-2025-multi-modal-gaming-analytics
 - notebooks/  — ноутбуки по этапам
 - src/        — общий код
 - reports/    — отчёты и графики
-- data/       — данные
+- data/       — данные (локально)
 
 ## Как запустить
     pip install -r requirements.txt
