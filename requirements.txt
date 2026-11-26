@@ -1,0 +1,12 @@
+pandas
+numpy
+scikit-learn
+catboost
+xgboost
+shap
+lime
+matplotlib
+seaborn
+pyarrow
+iterative-stratification
+jupyter
