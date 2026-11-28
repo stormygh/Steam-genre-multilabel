@@ -10,3 +10,4 @@ seaborn
 pyarrow
 iterative-stratification
 jupyter
+kagglehub
