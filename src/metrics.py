@@ -11,6 +11,5 @@ def evaluate(Y_true, Y_proba, threshold=0.5):
         "hamming": hamming_loss(Y_true, Y_pred),
         "pr_auc_macro": average_precision_score(Y_true, Y_proba, average="macro"),
     }
-
 # так как f1 зависит от порога, а его подбираем только на 2 этапе, 
 # то изначально вспомогательно смотрим на pr_auc_macro как общее качество ранжирования
