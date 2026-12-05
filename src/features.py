@@ -360,7 +360,12 @@ def build_tabular_features(
         if col.lower() in ID_COLS:
             continue
 
-        values = apps[col].fillna("__MISSING__").astype(str)
+        values = (
+                apps[col]
+                .astype("string")
+                .fillna("__MISSING__")
+                .astype(str)
+            )
 
         name = _safe_name(col)
 
