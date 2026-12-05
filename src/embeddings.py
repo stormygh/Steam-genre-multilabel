@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from src.data import find_file, get_raw_dir
+from .data import find_file, get_raw_dir
 
 EMB_FILE = "applications_embeddings.npy"
 MAP_FILE = "applications_embedding_map.csv"
@@ -28,24 +28,31 @@ def _position_column(embedding_map, app_col):
 
 def load_description_embeddings(appids, raw_dir=None):
     raw_dir = raw_dir or get_raw_dir()
-    emb = np.load(_locate(raw_dir, EMB_FILE), mmap_mode="r")
+
     emap = pd.read_csv(_locate(raw_dir, MAP_FILE))
 
+    emb = np.memmap(
+        _locate(raw_dir, EMB_FILE),
+        dtype=np.float32,
+        mode="r",
+        shape=(len(emap), 1024)
+    )
+
     app_col = "appid" if "appid" in emap.columns else emap.columns[0]
-    pos_col = _position_column(emap, app_col)
-    positions = emap[pos_col].to_numpy() if pos_col else np.arange(len(emap))
 
-    if pos_col is None and len(emap) != emb.shape[0]:
-        raise ValueError(
-            f"В карте {len(emap)} строк, а в массиве {emb.shape[0]}: порядок строк неоднозначен. "
-            "Посмотрите колонки emap и укажите колонку с номером строки."
-        )
+    vector_indices = (
+        emap.set_index(app_col)["vector_index"]
+    )
 
-    pos = pd.Series(positions, index=emap[app_col].to_numpy())
-    pos = pos[~pos.index.duplicated()]
-    rows = pos.reindex(pd.Index(appids))
-    found = rows.notna().to_numpy()
+    indices = pd.Series(appids).map(vector_indices)
 
-    X = np.full((len(rows), emb.shape[1]), np.nan, dtype=np.float32)
-    X[found] = emb[rows[found].astype(int).to_numpy()]
+    found = indices.notna().to_numpy()
+
+    X = np.zeros(
+        (len(appids), 1024),
+        dtype=np.float32
+    )
+
+    X[found] = emb[indices[found].astype(int).to_numpy()]
+
     return X, found
