@@ -1,8 +1,11 @@
 pandas
 numpy
+scipy
 scikit-learn
 catboost
 xgboost
+lightgbm
+optuna
 shap
 lime
 matplotlib
