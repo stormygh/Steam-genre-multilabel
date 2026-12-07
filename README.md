@@ -5,9 +5,9 @@
 ## Команда
 | Участник | GitHub | Вклад |
 |---|---|---|
-| Дейнекин Артём | @stormygh | создание и ведение репозитория, постановка задач, data.py, metric.py, embeddings.py |
-| Коновалов Иван | @ivankono52 | схема валидации, baseline |
-| Гончар Николай | @Torqwest | EDA |
+| Дейнекин Артём | @stormygh | создание и ведение репозитория, постановка задач, data.py, metric.py, embeddings.py, features.py, prepare_features.py, load_features.py |
+| Коновалов Иван | @ivankono52 | схема валидации, baseline, подбор моделей/параметров |
+| Гончар Николай | @Torqwest | EDA, подбор моделей/параметров |
 | Хмарук Виктор | @vitiatia | аномалии |
 
 ## Задача
