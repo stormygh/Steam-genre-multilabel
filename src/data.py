@@ -51,6 +51,7 @@ def load_apps(raw_dir: Path):
 
     df[RELEASE_DATE] = pd.to_datetime(df[RELEASE_DATE], errors="coerce")
     df = df.dropna(subset=[RELEASE_DATE])
+    df = df[df[RELEASE_DATE] <= pd.Timestamp("2262-04-11")] 
     log.append(("с корректной датой выхода", len(df)))
     return df.reset_index(drop=True), log
 
